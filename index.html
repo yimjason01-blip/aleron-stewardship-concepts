@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Aleron MD - Optimized Patient Stewardship Concepts</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+:root {
+  --bg: #08090a;
+  --panel: #131416;
+  --surface: #1b1d20;
+  --surface-2: #24272b;
+  --line: #2b2e33;
+  --line-strong: #3d424a;
+  --text: #f6f3ec;
+  --secondary: #cfc8ba;
+  --muted: #918b80;
+  --quiet: #625e56;
+  --cream: #efe2c8;
+  --gold: #c79b5b;
+  --green: #62b886;
+  --blue: #79a9d9;
+  --violet: #9b8ff0;
+  --amber: #d6a24d;
+  --red: #df715f;
+  --radius: 18px;
+  --maxw: 460px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+body { padding: 0 0 80px; }
+button { font: inherit; color: inherit; }
+.shell { max-width: var(--maxw); margin: 0 auto; min-height: 100vh; background: radial-gradient(circle at 50% -120px, rgba(199,155,91,.13), transparent 420px), var(--bg); }
+.topbar { position: sticky; top: 0; z-index: 20; padding: 14px 16px 12px; background: rgba(8,9,10,.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.brandrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 15px; letter-spacing: -.01em; }
+.mark { width: 9px; height: 9px; border-radius: 99px; background: var(--gold); box-shadow: 0 0 16px rgba(199,155,91,.7); }
+.brand b { font-weight: 600; }
+.person { font: 500 11px JetBrains Mono, monospace; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 9px 6px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+.tab.active { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.screen { display: none; padding: 18px 16px 28px; }
+.screen.active { display: block; }
+.hero { padding: 22px 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025)); box-shadow: 0 22px 60px rgba(0,0,0,.28); }
+.kicker { font: 500 11px JetBrains Mono, monospace; letter-spacing: .11em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+h1 { margin: 0; font-weight: 400; font-size: 30px; line-height: 1.03; letter-spacing: -.045em; }
+.hero p { margin: 14px 0 0; color: var(--secondary); font-size: 14px; line-height: 1.5; }
+.docnote { margin-top: 14px; padding: 13px 14px; border-radius: 16px; background: rgba(199,155,91,.09); border: 1px solid rgba(199,155,91,.18); color: #e8d7b8; font-size: 13px; line-height: 1.45; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.pill { font: 500 11px JetBrains Mono, monospace; color: var(--secondary); border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.035); border-radius: 999px; padding: 7px 9px; }
+.section-title { margin: 24px 2px 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.section-title h2 { margin: 0; font-weight: 500; font-size: 15px; letter-spacing: -.015em; }
+.section-title span { color: var(--muted); font: 500 10px JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.card { border: 1px solid rgba(255,255,255,.075); background: rgba(255,255,255,.035); border-radius: var(--radius); padding: 15px; }
+.card + .card { margin-top: 10px; }
+.card h3 { margin: 0 0 7px; font-size: 15px; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.45; }
+.tiny { color: var(--muted); font: 500 10px JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.value { font-size: 25px; letter-spacing: -.04em; font-weight: 500; }
+.unit { color: var(--muted); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.metric { min-height: 100px; display: flex; flex-direction: column; justify-content: space-between; }
+.metric.ok { border-color: rgba(98,184,134,.22); background: rgba(98,184,134,.055); }
+.metric.watch { border-color: rgba(214,162,77,.24); background: rgba(214,162,77,.06); }
+.metric.unclear { border-color: rgba(155,143,240,.24); background: rgba(155,143,240,.055); }
+.status { display: inline-flex; width: fit-content; align-items: center; gap: 6px; font: 500 10px JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--secondary); }
+.status:before { content: ''; width: 7px; height: 7px; border-radius: 99px; background: var(--quiet); }
+.status.ok:before { background: var(--green); }
+.status.watch:before { background: var(--amber); }
+.status.unclear:before { background: var(--violet); }
+.status.action:before { background: var(--red); }
+.position-board { display: grid; gap: 10px; }
+.lane { padding: 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.028); }
+.lane-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.lane-title { font-weight: 500; font-size: 14px; }
+.item { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.065); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item b { display: block; font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.item span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.change { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.change-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; color: var(--gold); font-size: 12px; }
+.radar-wrap { position: relative; min-height: 360px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: radial-gradient(circle at 50% 44%, rgba(199,155,91,.16), transparent 78px), radial-gradient(circle at 50% 44%, transparent 0 92px, rgba(255,255,255,.04) 93px 94px, transparent 95px 142px, rgba(255,255,255,.035) 143px 144px, transparent 145px 196px, rgba(255,255,255,.03) 197px 198px, transparent 199px), rgba(255,255,255,.025); }
+.radar-center { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 124px; height: 124px; border-radius: 50%; border: 1px solid rgba(199,155,91,.32); display: grid; place-items: center; text-align: center; padding: 14px; background: rgba(8,9,10,.72); }
+.radar-center b { font-size: 17px; font-weight: 500; letter-spacing: -.03em; }
+.radar-center span { display: block; margin-top: 5px; color: var(--muted); font: 500 9px JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.node { position: absolute; width: 92px; min-height: 66px; border-radius: 16px; border: 1px solid rgba(255,255,255,.10); background: rgba(19,20,22,.92); padding: 9px; box-shadow: 0 16px 30px rgba(0,0,0,.24); }
+.node strong { display: block; font-size: 12px; line-height: 1.1; font-weight: 500; }
+.node small { display: block; margin-top: 5px; color: var(--muted); font: 500 9px JetBrains Mono, monospace; letter-spacing: .05em; text-transform: uppercase; }
+.node.stable { border-color: rgba(98,184,134,.25); }
+.node.expected { border-color: rgba(121,169,217,.27); }
+.node.watch { border-color: rgba(214,162,77,.29); }
+.node.unclear { border-color: rgba(155,143,240,.29); }
+.n1 { left: 33px; top: 28px; } .n2 { right: 28px; top: 34px; } .n3 { left: 18px; top: 146px; } .n4 { right: 18px; top: 150px; } .n5 { left: 52px; bottom: 34px; } .n6 { right: 52px; bottom: 30px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.legend .card { padding: 12px; }
+.rule { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 15px; border-radius: 18px; border: 1px solid rgba(255,255,255,.075); background: rgba(255,255,255,.035); }
+.rule + .rule { margin-top: 10px; }
+.if { color: var(--gold); font: 500 11px JetBrains Mono, monospace; letter-spacing: .09em; text-transform: uppercase; }
+.rule b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+.rule p { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.42; }
+.autopilot { display: grid; grid-template-columns: 114px 1fr; gap: 14px; align-items: center; }
+.gauge { width: 112px; height: 112px; border-radius: 50%; background: conic-gradient(var(--green) 0 72%, rgba(255,255,255,.08) 72% 100%); padding: 8px; }
+.gauge-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--panel); display: grid; place-items: center; text-align: center; border: 1px solid rgba(255,255,255,.08); }
+.gauge-inner b { font-size: 20px; font-weight: 500; }
+.gauge-inner span { display:block; color: var(--muted); font: 500 9px JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.no-action { border-color: rgba(98,184,134,.18); background: rgba(98,184,134,.045); }
+.no-action h3 { color: #bfe6ce; }
+.footer-note { color: var(--quiet); font-size: 11px; line-height: 1.4; margin: 22px 4px 0; }
+@media (max-width: 380px) { h1 { font-size: 27px; } .radar-wrap { min-height: 390px; } .node { width: 86px; } .n1 { left: 18px; } .n2 { right: 18px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brandrow">
+      <div class="brand"><span class="mark"></span><b>Aleron MD</b><span style="color:var(--muted)">Stewardship</span></div>
+      <div class="person">Jim Y. 47</div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="showScreen('position', this)">Position</button>
+      <button class="tab" onclick="showScreen('radar', this)">Radar</button>
+      <button class="tab" onclick="showScreen('autopilot', this)">Autopilot</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="position" class="screen active">
+      <div class="hero">
+        <div class="kicker">Concept A - Living Position</div>
+        <h1>You are strong. Here is what we are preserving.</h1>
+        <p>This dashboard starts with Jim's current clinical position, then separates strengths, watch points, uncertainties, and action thresholds.</p>
+        <div class="docnote">Dr. Thompson: "The point is not to keep finding problems. The point is to keep your current advantage from quietly drifting."</div>
+        <div class="meta"><span class="pill">Last review May 2026</span><span class="pill">Plan still fits</span><span class="pill">2 watch items</span></div>
+      </div>
+
+      <div class="section-title"><h2>Current position</h2><span>fast read</span></div>
+      <div class="grid2">
+        <div class="card metric ok"><div class="tiny">Fitness reserve</div><div><span class="value">54</span> <span class="unit">mL/kg/min</span></div><div class="status ok">elite</div></div>
+        <div class="card metric ok"><div class="tiny">Cardiac plaque</div><div><span class="value">0</span> <span class="unit">Agatston</span></div><div class="status ok">protective</div></div>
+        <div class="card metric ok"><div class="tiny">Blood pressure</div><div><span class="value">116/76</span> <span class="unit">mmHg</span></div><div class="status ok">controlled</div></div>
+        <div class="card metric watch"><div class="tiny">ApoB</div><div><span class="value">96</span> <span class="unit">mg/dL</span></div><div class="status watch">watch</div></div>
+      </div>
+
+      <div class="section-title"><h2>Clinical position board</h2><span>not tasks</span></div>
+      <div class="position-board">
+        <div class="lane">
+          <div class="lane-head"><div class="lane-title">Strong or controlled</div><div class="status ok">stable</div></div>
+          <div class="item"><b>Metabolic baseline</b><span>HbA1c 5.3%, fasting glucose 88 mg/dL, triglycerides 65 mg/dL.</span></div>
+          <div class="item"><b>Cardiovascular imaging</b><span>CAC score 0 Agatston supports a low near-term plaque burden read.</span></div>
+          <div class="item"><b>Lp(a)</b><span>Lp(a) 72 nmol/L is optimal. This is not an active risk driver for Jim.</span></div>
+        </div>
+        <div class="lane">
+          <div class="lane-head"><div class="lane-title">Watching</div><div class="status watch">thresholded</div></div>
+          <div class="item"><b>ApoB drift</b><span>ApoB 96 mg/dL is not an emergency, but it is the lipid variable most likely to change the plan.</span></div>
+          <div class="item"><b>Renal signal</b><span>eGFR 72 mL/min/1.73m2 with creatinine 1.25 mg/dL should be rechecked, not overcalled.</span></div>
+        </div>
+        <div class="lane">
+          <div class="lane-head"><div class="lane-title">Unclear but important</div><div class="status unclear">needs context</div></div>
+          <div class="item"><b>Cancer family history</b><span>ATM c.8147T&gt;C is real. Paternal GI cancer primary is not confirmed, so pancreatic eligibility stays conditional.</span></div>
+          <div class="item"><b>Recovery trend</b><span>HRV baseline is excellent at 76 ms, but May dipped to 61 ms. Watch for persistence, not a single bad week.</span></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>What changed since last review</h2><span>active stability</span></div>
+      <div class="card change"><div class="change-dot">✓</div><p>CAC score 0 Agatston changed the cardiovascular read from "lipid watch" to "lipid watch with reassuring imaging context." No medication urgency from this screen alone.</p></div>
+      <div class="card change"><div class="change-dot">•</div><p>Nothing else clinically meaningful changed. The plan is current. Next review focuses on ApoB, kidney recheck, family-history clarification, and recovery trend.</p></div>
+      <div class="footer-note">Design intent: the patient feels known and current before seeing any task.</div>
+    </section>
+
+    <section id="radar" class="screen">
+      <div class="hero">
+        <div class="kicker">Concept B - Drift Radar</div>
+        <h1>Your baseline is strong. These are the places drift can emerge.</h1>
+        <p>This version makes ongoing engagement visceral by showing future-change surfaces, not current chores.</p>
+        <div class="docnote">Dr. Thompson: "You do not need more noise. You need a small number of watched edges where early recalibration would matter."</div>
+      </div>
+
+      <div class="section-title"><h2>Drift radar</h2><span>future risk of change</span></div>
+      <div class="radar-wrap" aria-label="Drift radar">
+        <div class="radar-center"><div><b>Strong now</b><span>not fixed forever</span></div></div>
+        <div class="node stable n1"><strong>Fitness reserve</strong><small>stable asset</small></div>
+        <div class="node watch n2"><strong>ApoB lipids</strong><small>watch edge</small></div>
+        <div class="node unclear n3"><strong>ATM cancer</strong><small>context gap</small></div>
+        <div class="node expected n4"><strong>Hormones and body comp</strong><small>expected drift</small></div>
+        <div class="node watch n5"><strong>Kidney trend</strong><small>recheck</small></div>
+        <div class="node stable n6"><strong>BP and glucose</strong><small>controlled</small></div>
+      </div>
+      <div class="legend">
+        <div class="card"><div class="status ok">Stable</div><p style="margin-top:8px">No meaningful current movement. Keep cadence.</p></div>
+        <div class="card"><div class="status watch">Watch</div><p style="margin-top:8px">Could change the plan if it crosses threshold.</p></div>
+        <div class="card"><div class="status unclear">Needs context</div><p style="margin-top:8px">The question is not resolved enough to close.</p></div>
+        <div class="card"><div class="status action">Expected drift</div><p style="margin-top:8px">Life-stage change likely, even if nothing is wrong.</p></div>
+      </div>
+
+      <div class="section-title"><h2>Why these edges matter</h2><span>clinician read</span></div>
+      <div class="card"><h3>Aging does not have to mean sudden decline</h3><p>The practical risk for Jim is quiet drift: ApoB rises, blood pressure creeps, recovery degrades, muscle falls, or family history clarifies. None of that means disease. It means the plan needs to keep pace.</p></div>
+      <div class="card"><h3>The radar separates current strength from future uncertainty</h3><p>VO2max 54 mL/kg/min and CAC score 0 Agatston are strong current assets. ATM status and unconfirmed GI cancer primary are not "tasks," but they keep cancer surveillance logic open.</p></div>
+      <div class="footer-note">Design intent: the patient understands that the future can change without feeling alarmed today.</div>
+    </section>
+
+    <section id="autopilot" class="screen">
+      <div class="hero">
+        <div class="kicker">Concept C - If/Then Autopilot</div>
+        <div class="autopilot">
+          <div class="gauge"><div class="gauge-inner"><div><b>On</b><span>course</span></div></div></div>
+          <div>
+            <h1 style="font-size:27px">No major course correction today.</h1>
+            <p>The value here is knowing exactly what would make the plan change.</p>
+          </div>
+        </div>
+        <div class="docnote">Dr. Thompson: "When nothing crosses a threshold, I want you to feel released from chasing more. When something does cross, we will already know the next move."</div>
+      </div>
+
+      <div class="section-title"><h2>Plan-change rules</h2><span>if then</span></div>
+      <div class="rule"><div class="if">If</div><div><b>ApoB stays near 96 mg/dL with CAC score 0 Agatston</b><p>Then keep lipid plan conservative and recheck in 6 months. Escalation is not automatic.</p></div></div>
+      <div class="rule"><div class="if">If</div><div><b>ApoB rises above 110 mg/dL or LDL-C rises materially</b><p>Then revisit medication, nutrition, and repeat risk calibration with Dr. Thompson.</p></div></div>
+      <div class="rule"><div class="if">If</div><div><b>Family history confirms pancreatic primary</b><p>Then re-open pancreatic surveillance eligibility. Until then, document the uncertainty and do not overstate it.</p></div></div>
+      <div class="rule"><div class="if">If</div><div><b>VO2max drops more than 10% from 54 mL/kg/min</b><p>Then evaluate training load, sleep, anemia, thyroid, injury, and cardiopulmonary causes.</p></div></div>
+      <div class="rule"><div class="if">If</div><div><b>eGFR remains below expected on repeat</b><p>Then add urine albumin-creatinine ratio, medication review, hydration context, and kidney risk staging.</p></div></div>
+
+      <div class="section-title"><h2>Do not chase right now</h2><span>restraint</span></div>
+      <div class="card no-action"><h3>No whole-body CT package</h3><p>No current signal justifies radiation-heavy screening. Revisit only if symptoms, family-history clarification, or physician-reviewed indication emerges.</p></div>
+      <div class="card no-action"><h3>No monthly lipid panel loop</h3><p>ApoB 96 mg/dL deserves cadence, not obsession. Six-month reassessment is enough unless treatment changes.</p></div>
+      <div class="card no-action"><h3>No Lp(a) panic</h3><p>Lp(a) 72 nmol/L is optimal for Jim. It should remain documented, not treated as a driver.</p></div>
+
+      <div class="section-title"><h2>Next review object</h2><span>quarterly note</span></div>
+      <div class="card"><h3>August 2026 review</h3><p>Repeat ApoB, lipid panel, creatinine, eGFR, urine albumin-creatinine ratio, blood pressure average, recovery trend, and family-history clarification. If all remain stable, the plan stays quiet.</p></div>
+      <div class="footer-note">Design intent: the patient sees a decision system, not an inbox.</div>
+    </section>
+  </main>
+</div>
+<script>
+function showScreen(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
